@@ -1,0 +1,63 @@
+### Variables para VS Code REST Client / IntelliJ HTTP Client
+@baseUrl = http://localhost:5000
+@token = pega_aqui_el_token
+
+### Health
+GET {{baseUrl}}/health
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Estado general
+GET {{baseUrl}}/api/system/status
+
+### Telemetría actual
+GET {{baseUrl}}/api/telemetry/current
+
+### Últimas muestras
+GET {{baseUrl}}/api/telemetry/latest?limit=20
+
+### Armar UAV
+POST {{baseUrl}}/api/uav/arm
+Authorization: Bearer {{token}}
+
+### Cambiar modo
+POST {{baseUrl}}/api/uav/mode
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "mode": "AUTO"
+}
+
+### Iniciar misión
+POST {{baseUrl}}/api/uav/mission_start
+Authorization: Bearer {{token}}
+
+### Ingerir telemetría externa
+POST {{baseUrl}}/api/telemetry/ingest
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lat": 19.8221,
+  "lon": -99.2473,
+  "alt": 10.2,
+  "mode": "AUTO",
+  "voltage": 11.8,
+  "current": 2.4,
+  "source": "uav-sensor",
+  "water_sample": {
+    "ph": 7.1,
+    "temperature_c": 22.4,
+    "turbidity_ntu": 14.2,
+    "dissolved_oxygen_mg_l": 6.3,
+    "tds_ppm": 310
+  }
+}

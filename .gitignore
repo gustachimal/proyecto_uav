@@ -1,0 +1,14 @@
+# React / Node
+node_modules/
+dist/
+build/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Variables de entorno y archivos del sistema
+.env
+.DS_Store
